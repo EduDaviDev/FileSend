@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FileSend</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <main class="container">
+      <header class="card">
+        <div class="top-row">
+          <div>
+            <h1>FileSend</h1>
+            <p class="subtitle">Transferência rápida na rede local</p>
+          </div>
+          <button class="btn-secondary" id="refreshBtn" type="button">Atualizar</button>
+        </div>
+
+        <div class="ip-box">
+          <div>
+            <span class="ip-label">Endereço na rede local</span>
+            <div class="ip-value" id="serverUrl">Carregando IP...</div>
+          </div>
+          <button id="copyBtn" type="button">Copiar link</button>
+        </div>
+      </header>
+
+      <section class="upload-zone" id="dropZone">
+        <strong>Enviar arquivos para Send/Files/</strong>
+        <p>Clique para selecionar ou arraste arquivos aqui</p>
+        <input type="file" id="fileInput" multiple hidden />
+
+        <div class="progress-wrap" id="progressWrap" hidden>
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="status" id="uploadStatus"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="path-tag">Send/Files/</span>
+          <span class="path-tag" id="fileStats">0 arquivos</span>
+        </div>
+
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Filtrar arquivos por nome..."
+          autocomplete="off"
+        />
+
+        <ul class="file-list" id="fileList">
+          <li class="empty">Carregando arquivos...</li>
+        </ul>
+      </section>
+    </main>
+
+    <aside class="qr-panel card">
+      <h3>Escaneie com o celular</h3>
+      <p class="subtitle">Conecte-se ao mesmo Wi-Fi</p>
+      <div id="qrContainer" class="qr-box"></div>
+      <div class="ip-value" id="qrUrlText">Carregando...</div>
+    </aside>
+  </div>
+
+  <script src="/qr.js"></script>
+  <script src="/scripts.js"></script>
+</body>
+</html>
+
